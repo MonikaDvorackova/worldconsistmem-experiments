@@ -1,0 +1,22 @@
+name: Public benchmark reproducibility
+on: [push, pull_request, workflow_dispatch]
+permissions:
+  contents: read
+jobs:
+  symbolic:
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        python: ['3.10', '3.12']
+    steps:
+      - uses: actions/checkout@v4
+      - uses: astral-sh/setup-uv@v6
+      - run: uv sync --locked --python ${{ matrix.python }}
+      - run: uv run --locked pytest tests/ -q
+      - run: uv run --locked python scripts/reproduce_public_smoke.py --out /tmp/worldconsistmem-reproduction.json
+      - run: git diff --exit-code -- data/smoke data/scaled
+      - uses: actions/upload-artifact@v4
+        with:
+          name: public-symbolic-reproduction-${{ matrix.python }}
+          path: /tmp/worldconsistmem-reproduction.json
