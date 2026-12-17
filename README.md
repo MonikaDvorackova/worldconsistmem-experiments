@@ -123,3 +123,24 @@ These expect local mlx-lm model availability and may need adaptation on non-Appl
 - Metric freeze: `configs/METRIC_FREEZE.md`
 - Experiment freeze notes: `results/scaled/FINAL_EXPERIMENT_STATUS.md`
 - Smoke checksum: `3aa67ed1b6a39be3d9e1805d14f7d5ce7cc05f4655bdce0bc4ff49900c14c7ab`
+
+
+## Public reproducibility check
+
+The [CI workflow](https://github.com/MonikaDvorackova/worldconsistmem-experiments/actions/workflows/reproducibility.yml)
+runs the public test suite using the checked-in dependency lock without re-resolution on Python 3.10 and 3.12,
+then regenerates the symbolic smoke benchmark twice in temporary directories
+and compares data and metric hashes. It verifies the original frozen smoke
+checksum before and after the experiment and fails on tracked benchmark-data
+changes. Download the per-version reproduction JSON from Actions.
+
+```bash
+uv sync --frozen
+uv run --frozen pytest tests/ -q
+uv run --frozen python scripts/reproduce_public_smoke.py --out /tmp/worldconsistmem-reproduction.json
+```
+
+This does not require an API key, GPU, private reviewer artifacts or Apple
+Silicon. Tests that explicitly require absent private artifacts remain skipped.
+The symbolic smoke does not reproduce the optional LLM pilot or establish a
+final empirical result.
