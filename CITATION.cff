@@ -1,0 +1,14 @@
+cff-version: "1.2.0"
+message: "If you use this benchmark software, please cite this repository and identify the exact revision. Cite upstream models and data separately."
+type: software
+title: "WorldConsistMem Experiments"
+authors:
+  - family-names: "Dvořáčková"
+    given-names: "Monika"
+repository-code: "https://github.com/MonikaDvorackova/worldconsistmem-experiments"
+url: "https://github.com/MonikaDvorackova/worldconsistmem-experiments"
+license: MIT
+keywords:
+  - "cross-query consistency"
+  - "memory evaluation"
+  - "benchmark"

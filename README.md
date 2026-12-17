@@ -6,6 +6,8 @@ This repository is an **experimental handoff**. Existing results are **pilot val
 
 Pilot artefacts that previously lived under `outputs/` are shipped here under `results/`. Runtime scripts write to `results/`.
 
+[Researcher's guide and replication tasks](RESEARCH.md) · [Contributing](CONTRIBUTING.md) · [Cite](CITATION.cff)
+
 ## Install
 
 Uses [uv](https://docs.astral.sh/uv/) with a `pyproject.toml` (src layout, editable install — no `PYTHONPATH` needed):
@@ -144,3 +146,7 @@ This does not require an API key, GPU, private reviewer artifacts or Apple
 Silicon. Tests that explicitly require absent private artifacts remain skipped.
 The symbolic smoke does not reproduce the optional LLM pilot or establish a
 final empirical result.
+
+## License
+
+The project's own software code is licensed under [MIT](LICENSE). This does not automatically grant rights to third-party models, datasets, or other artifacts; check their applicable terms before redistribution. No separate dataset license is asserted here.
