@@ -128,16 +128,16 @@ These expect local mlx-lm model availability and may need adaptation on non-Appl
 ## Public reproducibility check
 
 The [CI workflow](https://github.com/MonikaDvorackova/worldconsistmem-experiments/actions/workflows/reproducibility.yml)
-runs the public test suite with locked dependencies on Python 3.10 and 3.12,
+runs the public test suite using the checked-in dependency lock without re-resolution on Python 3.10 and 3.12,
 then regenerates the symbolic smoke benchmark twice in temporary directories
 and compares data and metric hashes. It verifies the original frozen smoke
 checksum before and after the experiment and fails on tracked benchmark-data
 changes. Download the per-version reproduction JSON from Actions.
 
 ```bash
-uv sync --locked
-uv run --locked pytest tests/ -q
-uv run --locked python scripts/reproduce_public_smoke.py --out /tmp/worldconsistmem-reproduction.json
+uv sync --frozen
+uv run --frozen pytest tests/ -q
+uv run --frozen python scripts/reproduce_public_smoke.py --out /tmp/worldconsistmem-reproduction.json
 ```
 
 This does not require an API key, GPU, private reviewer artifacts or Apple
