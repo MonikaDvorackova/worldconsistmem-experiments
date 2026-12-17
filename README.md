@@ -149,4 +149,14 @@ final empirical result.
 
 ## License
 
-The project's own software code is licensed under [MIT](LICENSE). This does not automatically grant rights to third-party models, datasets, or other artifacts; check their applicable terms before redistribution. No separate dataset license is asserted here.
+The project's own software code is licensed under [MIT](LICENSE). This does not automatically grant rights to third-party models, datasets, or other artifacts; check their applicable terms before redistribution. Original synthetic benchmark fixtures in `data/smoke/` and `data/scaled/` are separately licensed under [CC BY 4.0](LICENSE-DATA.md).
+
+## Hugging Face export
+
+The approved original synthetic data is CC BY 4.0. Build the viewer-compatible input/reference projections locally from frozen sources (no network or third-party models required):
+
+```bash
+python scripts/export_huggingface.py --out /tmp/worldconsistmem-hub
+```
+
+See the [dataset card template](docs/huggingface-dataset-card.md). The Actions export workflow checks both frozen source checksums and generates a versioned upload artifact; actual Hub publication is a separate step. Do not feed reference answers to evaluated systems.

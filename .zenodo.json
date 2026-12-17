@@ -1,0 +1,24 @@
+{
+  "title": "WorldConsistMem Experiments",
+  "description": "Research software for cross-query consistency evaluation over evolving synthetic worlds. Includes frozen symbolic benchmark data, generators, metrics, baseline implementations and pilot results. Software is MIT; original synthetic data in data/smoke and data/scaled is CC BY 4.0. Third-party models and other materials retain their own terms. Pilot results are not a completed final empirical study.",
+  "upload_type": "software",
+  "creators": [
+    {
+      "name": "Dvořáčková, Monika"
+    }
+  ],
+  "license": "MIT",
+  "access_right": "open",
+  "keywords": [
+    "memory evaluation",
+    "cross-query consistency",
+    "synthetic benchmark"
+  ],
+  "related_identifiers": [
+    {
+      "identifier": "https://github.com/MonikaDvorackova/worldconsistmem-experiments",
+      "relation": "isSupplementTo",
+      "scheme": "url"
+    }
+  ]
+}
