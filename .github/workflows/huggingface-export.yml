@@ -1,0 +1,26 @@
+name: Hugging Face dataset export
+on:
+  workflow_dispatch:
+  pull_request:
+    paths:
+      - "scripts/export_huggingface.py"
+      - "docs/huggingface-dataset-card.md"
+      - "LICENSE-DATA.md"
+      - "data/**"
+      - ".github/workflows/huggingface-export.yml"
+permissions:
+  contents: read
+jobs:
+  export:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: python scripts/export_huggingface.py --out "${{ runner.temp }}/worldconsistmem-hub"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: worldconsistmem-hub
+          path: "${{ runner.temp }}/worldconsistmem-hub"
+          if-no-files-found: error
