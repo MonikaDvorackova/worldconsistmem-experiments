@@ -1,5 +1,11 @@
 # WorldConsistMem Experiments
 
+**Benchmark infrastructure** · Cross-query consistency in synthetic worlds
+
+**Verification:** Frozen data, dependency lock and CPU reproduction · [GitHub Actions](https://github.com/MonikaDvorackova/worldconsistmem-experiments/actions)
+
+[Research engineering portfolio](https://github.com/MonikaDvorackova)
+
 Standalone experimental infrastructure, frozen benchmark data, tests, and pilot results for **WorldConsistMem** — a benchmark for **cross-query consistency** over evolving synthetic worlds.
 
 This repository is an **experimental handoff**. Existing results are **pilot validation**, not the required final experimental study. See [`EXPERIMENT_HANDOFF.md`](EXPERIMENT_HANDOFF.md).
